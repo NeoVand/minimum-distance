@@ -1,0 +1,11 @@
+{
+	"version": 1,
+	"skills": {
+		"jax-js": {
+			"source": "neovand/jax-js-skill",
+			"sourceType": "github",
+			"skillPath": "skills/jax-js/SKILL.md",
+			"computedHash": "4532cd30e2343eb164b1799ab6766a6158aa43a616e0cdcf65fed54d04a34b2c"
+		}
+	}
+}

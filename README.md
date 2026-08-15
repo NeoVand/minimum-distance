@@ -4,6 +4,8 @@
 _Deconvolution in Random Effects Models via Normal Mixtures_ (Texas A&M, 2009,
 advised by Jeffrey D. Hart).
 
+**→ [neovand.github.io/minimum-distance](https://neovand.github.io/minimum-distance/)**
+
 You are handed numbers that are each wrong by an unknown amount. You know the law
 the errors came from. Recover the density of the thing you actually care about.
 

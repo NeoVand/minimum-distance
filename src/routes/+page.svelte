@@ -165,7 +165,9 @@
 					<Tex tex={String.raw`\psi_Z \sim e^{-\sigma^2t^2/2}`} /> — so the quotient explodes almost immediately.
 					A Laplace is <em>ordinary smooth</em>,
 					<Tex tex={String.raw`\psi_Z \sim 1/(1+b^2t^2)`} />, and survives far further out. That one
-					difference is why the paper's Laplace results beat its normal ones at every sample size.
+					difference is why the paper's Laplace results are better in fourteen of the sixteen cells
+					of Tables 1 and 3, and never worse — the two ties are the standard normal at
+					<Tex tex="n=50" /> and <Tex tex="n=500" />.
 				</p>
 			</div>
 		</Panel>
@@ -232,8 +234,9 @@
 			title="The same argument, in two dimensions"
 		>
 			{#snippet lead()}
-				An image is a density and a blur is an error law, so the whole of Act I and Act II applies
-				to a picture — and you can judge the answer by looking at it.
+				<b style="color:var(--warn)">Not in the dissertation.</b> Litton works in one dimension throughout;
+				this act is an extension, because an image is a density and a blur is an error law, so Chapter
+				II lifts to a picture unchanged — and there you can judge the answer by looking at it.
 			{/snippet}
 		</ActHead>
 		<ActImage {engine} bind:busy={running} />

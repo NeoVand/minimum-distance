@@ -266,10 +266,15 @@
 /* No rule under the header, and no plate behind it. The panel already has a
    border; a second line 40px inside the first is the border drawn twice. The
    title sits in the same air as the thing it names. */
+/* Wrapping, because a panel's tools are sometimes wider than the panel is on a
+   phone — Act IV carries two segmented controls and a run button next to its
+   title. Wrapped, the tools take their own line under the heading and stay
+   right-aligned; unwrapped, nothing about the desktop layout changes. */
 .panel-head {
 	display: flex;
 	align-items: center;
-	gap: var(--s2);
+	flex-wrap: wrap;
+	gap: 0.4rem var(--s2);
 	padding: 0.7rem 0.85rem 0.35rem;
 	min-block-size: 36px;
 }

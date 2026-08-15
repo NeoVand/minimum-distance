@@ -1,12 +1,13 @@
 <script lang="ts">
 	import { HugeiconsIcon } from '@hugeicons/svelte';
 	import Panel from '$lib/components/ui/Panel.svelte';
+	import Tex from '$lib/components/ui/Tex.svelte';
 	import { ICON } from '$lib/icons';
 	import { nav } from '$lib/state.svelte';
 
-	/* Not behind a disclosure. These six are the difference between a
-	   reimplementation you can check and one you have to trust, and a reader who
-	   has to press a button to find out what was assumed will not press it. */
+	/* Not behind a disclosure. These are the difference between a reimplementation
+	   you can check and one you have to trust, and a reader who has to press a
+	   button to find out what was assumed will not press it. */
 	const CHOICES = [
 		[
 			ICON.choiceBandwidth,
@@ -22,6 +23,11 @@
 			ICON.choiceElbow,
 			'the elbow rule for L',
 			'The metric is not monotone in L — Eq. (2.11) re-spaces the means for every L, so consecutive designs are not nested and a "first small step" rule fires at L = 2. Levelling-off is measured against the achievable floor instead. Selected L lands at 4–9, matching the paper’s own remark that five to eight components suffice.'
+		],
+		[
+			ICON.choiceSolver,
+			'the quadratic program',
+			'§2.2.3 names a quadratic programming routine without naming one. Here it is accelerated projected gradient (FISTA) with a closed-form projection onto the simplex — the same optimum, since the problem is convex, and the only kind that vectorises across ten thousand replications at once. Chapter III’s objective is not convex, so that one gets its analytic gradient descended instead.'
 		],
 		[
 			ICON.choiceKernel,
@@ -46,9 +52,14 @@
 		<Panel icon={ICON.notes} title="what had to be decided" accent="var(--ink-2)">
 			<p class="t-body">
 				Litton (2009) specifies the estimator completely and the search incompletely. Every choice
-				this reimplementation made on its own is below. Live medians land within a factor of two of
-				all sixteen printed cells of Tables 1 and 3, and both comparisons the paper argues for come
-				out the same way here.
+				this reimplementation made on its own is below. Run at a hundred replications a cell, live
+				medians land within a factor of two of
+				<b style="color:var(--good)">29 of the 32</b> printed cells of Tables 1 and 3. The three
+				misses are all the same target — the normal mixture, at
+				<Tex tex="n \ge 250" />, where this search runs 2.0× to 2.9× the printed median. That is the
+				density the paper sharpens fastest as data arrives, and this σ and L search does not keep up
+				with it. Everywhere else the agreement is close, and both comparisons the paper argues for
+				come out the same way here.
 			</p>
 			<dl class="mt-3 grid gap-x-6 gap-y-3 md:grid-cols-2">
 				{#each CHOICES as [icon, term, detail] (term)}

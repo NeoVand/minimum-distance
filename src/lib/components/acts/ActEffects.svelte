@@ -4,6 +4,7 @@
 	import Seg from '$lib/components/ui/Seg.svelte';
 	import Dots from '$lib/components/ui/Dots.svelte';
 	import Legend from '$lib/components/ui/Legend.svelte';
+	import Tex from '$lib/components/ui/Tex.svelte';
 	import ResidualStrip from './ResidualStrip.svelte';
 	import LrePlot from './LrePlot.svelte';
 	import { ICON } from '$lib/icons';
@@ -201,9 +202,20 @@
 				</p>
 				<div class="rule my-2"></div>
 				<p class="t-body">
-					This Hall &amp; Yao is <em>stronger</em> than the 2009 benchmark — it averages over all
-					six ordered pairs per group and truncates at |ψ̂<sub>X</sub>| &lt; p<sup>−½</sup>. The
-					comparison is harder on Litton's method than the dissertation's own.
+					Both columns here sit well under Tables 5 and 6, and the gap grows with
+					<Tex tex="p" />: measured on the standard normal, this implementation falls from 0.0026 at <Tex
+						tex="p=100"
+					/> to 0.00025 at <Tex tex="p=1000" />, a factor of ten, while Table 6 falls from 0.0186 to
+					0.0123, a factor of one and a half. A rate that flat reads like a fixed implementation
+					floor rather than a property of the estimator — §3.1 permits the induced density to be had
+					"by simulation", and simulation error would not shrink with
+					<Tex tex="p" />. Without the 2009 code that stays a conjecture.
+				</p>
+				<p class="t-body mt-2">
+					What does reproduce is the paper's actual claim, the <em>ratio</em> above — and this Hall
+					&amp; Yao is the stronger one, averaging over all six ordered pairs per group and
+					truncating at |ψ̂<sub>X</sub>| &lt; p<sup>−½</sup>, so the comparison is harder on Litton's
+					method than the dissertation's own.
 				</p>
 			{:else}
 				<p class="t-body">

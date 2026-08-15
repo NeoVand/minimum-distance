@@ -40,7 +40,13 @@
 				<span class="cite truncate">{note}</span>
 			{/if}
 			{#if tools}
-				<div class="ms-auto flex items-center gap-2">{@render tools()}</div>
+				<!-- Wraps, and may wrap inside itself. Act IV carries two segmented
+				     controls and a run button here; on a phone that is wider than the
+				     panel, and a tools row that cannot wrap is a tools row that hangs
+				     off the side of the page. -->
+				<div class="ms-auto flex min-w-0 flex-wrap items-center justify-end gap-2">
+					{@render tools()}
+				</div>
 			{/if}
 		</header>
 	{/if}

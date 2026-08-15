@@ -417,9 +417,17 @@
 			grid-template-columns: repeat(3, minmax(0, 1fr));
 		}
 	}
-	@media (max-width: 620px) {
+	@media (max-width: 760px) {
 		.tiles {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+	/* One per row on a phone. Two columns puts the equation in 155 pixels, which
+	   is narrower than the thing it is a picture of — the fraction bars and the
+	   bracket stems, the whole subject of the act, stop being visible at all. */
+	@media (max-width: 560px) {
+		.tiles {
+			grid-template-columns: minmax(0, 1fr);
 		}
 	}
 	.under {

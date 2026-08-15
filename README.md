@@ -93,9 +93,22 @@ missing — slower, same numbers.
 
 The dissertation specifies the estimator completely and the search grids
 incompletely. Every choice this reimplementation had to make on its own is
-listed in the page's colophon, with what it cost. Live medians land within a
-factor of two of all sixteen printed cells of Tables 1 and 3, and both
-comparisons the paper argues for come out the same way here.
+listed in the page's colophon, with what it cost.
+
+At 100 replications a cell, live medians land within a factor of two of **29 of
+the 32** printed cells of Tables 1 and 3. The three misses are all density 3, the
+normal mixture, at n ≥ 250, where this search runs 2.0–2.9× the printed median:
+that target is the one the paper sharpens fastest with more data, and the σ and L
+search here does not keep up. Both comparisons the paper argues for come out the
+same way regardless.
+
+Chapter III goes the other way. This implementation's LRE error falls by a factor
+of ten from p = 100 to p = 1000 while Table 6 falls by one and a half, so its
+figures sit well under the printed ones and the gap widens with p. A rate that
+flat reads like a fixed implementation floor rather than a property of the
+estimator — §3.1 permits the induced density to be obtained "by simulation", and
+simulation error would not shrink with p. Without the 2009 code that stays a
+conjecture; what does reproduce is the ratio the chapter actually argues for.
 
 The dissertation itself is not redistributed here — it is Litton's work, not
 mine. Obtain it from Texas A&M's OAKTrust repository and drop it in

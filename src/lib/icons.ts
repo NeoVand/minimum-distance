@@ -45,6 +45,7 @@ import BlurIcon from '@hugeicons/core-free-icons/BlurIcon';
 import Grid3X3Icon from '@hugeicons/core-free-icons/Grid3X3Icon';
 import BendToolIcon from '@hugeicons/core-free-icons/BendToolIcon';
 import FunctionSquareIcon from '@hugeicons/core-free-icons/FunctionSquareIcon';
+import ChartDecreaseIcon from '@hugeicons/core-free-icons/ChartDecreaseIcon';
 import ScissorIcon from '@hugeicons/core-free-icons/ScissorIcon';
 import BoxesIcon from '@hugeicons/core-free-icons/BoxesIcon';
 import Image02Icon from '@hugeicons/core-free-icons/Image02Icon';
@@ -87,13 +88,14 @@ export const ICON = {
 	guide: TeachingIcon,
 	reset: ReloadIcon,
 
-	/** The six choices this reimplementation had to make on its own. */
+	/** The seven choices this reimplementation had to make on its own. */
 	choiceBandwidth: BlurIcon,
 	choiceGrid: Grid3X3Icon,
 	choiceElbow: BendToolIcon,
 	choiceKernel: FunctionSquareIcon,
 	choiceTruncation: ScissorIcon,
 	choiceBatching: BoxesIcon,
+	choiceSolver: ChartDecreaseIcon,
 
 	/** The three faces of the transform in Act I. */
 	observe: ViewIcon,

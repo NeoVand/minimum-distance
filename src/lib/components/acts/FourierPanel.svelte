@@ -443,7 +443,15 @@
 	function move(e: PointerEvent) {
 		if (!drag) return;
 		yaw = Math.max(-CLAMP, Math.min(CLAMP, yaw + (e.clientX - drag.x) * 0.006));
-		pitch = Math.max(-CLAMP, Math.min(CLAMP, pitch + (e.clientY - drag.y) * 0.006));
+		/* A finger gets the horizontal axis only. The canvas is 368px tall in the
+		   middle of a long page, and `touch-action: none` over that much of a phone
+		   screen means a vertical swipe there does nothing — the reader is stuck on
+		   a figure with no way to scroll past it but to find its edge. Vertical
+		   belongs to the page; horizontal still turns the helix, which is the axis
+		   that shows the third dimension anyway. */
+		if (e.pointerType !== 'touch') {
+			pitch = Math.max(-CLAMP, Math.min(CLAMP, pitch + (e.clientY - drag.y) * 0.006));
+		}
 		drag = { x: e.clientX, y: e.clientY };
 		dragged = true;
 	}
@@ -484,7 +492,7 @@
 	<div class="well relative md:w-[var(--phase)]" data-tour="fourier-phase">
 		<canvas
 			bind:this={phaseCanvas}
-			class="block w-full touch-none select-none"
+			class="turnable block w-full select-none"
 			style="height:{height}px;cursor:{drag ? 'grabbing' : 'grab'}"
 			onpointerdown={down}
 			onpointermove={move}
@@ -505,6 +513,10 @@
 </div>
 
 <style>
+	/* Horizontal drags are ours, vertical belongs to the page. */
+	.turnable {
+		touch-action: pan-y;
+	}
 	.reset-cam {
 		display: grid;
 		place-items: center;

@@ -24,7 +24,10 @@
 		     the thing this method refuses to do. -->
 		<a href="#top" class="flex shrink-0 items-center gap-2 no-underline">
 			<span class="mark"><HugeiconsIcon icon={ICON.mark} size={21} strokeWidth={1.7} /></span>
-			<span class="text-[13px] font-semibold tracking-tight text-[var(--ink)]"
+			<!-- Below 640 the wordmark goes and the prism stands in for it. The act
+			     nav is the page's table of contents and earns the room more than the
+			     title does on a phone, where the title is also the browser tab. -->
+			<span class="hidden text-[13px] font-semibold tracking-tight text-[var(--ink)] sm:inline"
 				>Minimum Distance</span
 			>
 			<span class="cite hidden lg:inline">Litton 2009</span>
@@ -60,7 +63,7 @@
 			title="A guided reading of the dissertation, against the running app"
 		>
 			<HugeiconsIcon icon={ICON.guide} size={15} strokeWidth={1.8} color="var(--md)" />
-			guide
+			<span class="hidden sm:inline">guide</span>
 		</button>
 	</div>
 </header>

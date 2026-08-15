@@ -116,8 +116,11 @@
 	}
 
 	const ratio = (a: Cell, b: Cell) => (a && b && b.median > 0 ? a.median / b.median : null);
+	/* Exactly a factor of two, because that is what the caption says. The band
+	   used to be (0.55, 1.85), which is stricter than the words under it — a cell
+	   at 1.9× read as a miss while the sentence called it a hit. */
 	const tone = (r: number | null) =>
-		r === null ? 'var(--ink-3)' : r > 0.55 && r < 1.85 ? 'var(--good)' : 'var(--dkde)';
+		r === null ? 'var(--ink-3)' : r >= 0.5 && r <= 2 ? 'var(--good)' : 'var(--dkde)';
 </script>
 
 <div data-tour="table-repro">
@@ -149,12 +152,15 @@
 	</div>
 
 	<div class="overflow-x-auto">
-		<table class="data repro" style="min-width:38rem">
+		<table class="data repro">
 			<thead>
 				<tr>
 					<th>{table.sizeLabel}</th>
 					{#each TARGETS as t, i (t.id)}
-						<th title={t.label}>{i + 1} — {t.label}</th>
+						<th title={t.label}
+							><span class="hd-long">{i + 1} — {t.label}</span><span class="hd-short">{i + 1}</span
+							></th
+						>
 					{/each}
 				</tr>
 			</thead>
@@ -172,14 +178,16 @@
 									<!-- The waiting mark sits exactly where the number will land, so a
 									     cell filling in does not shift its own line. -->
 									<span style="color:{got ? tone(r) : 'var(--ink-4)'}">
-										{#if got}{got.median.toFixed(4)}<span class="opacity-45"
+										{#if got}{got.median.toFixed(4)}<span class="iqr opacity-45"
 												>&nbsp;({got.iqr.toFixed(4)})</span
 											>{:else if here}<span style="color:var(--md)"><Dots /></span>{:else}<span
 												class="opacity-30">·</span
 											>{/if}
 									</span>
 									<span class="text-[10px] opacity-45">
-										{pub ? `${pub.median.toFixed(4)} (${pub.iqr.toFixed(4)})` : '—'}
+										{#if pub}{pub.median.toFixed(4)}<span class="iqr"
+												>&nbsp;({pub.iqr.toFixed(4)})</span
+											>{:else}—{/if}
 									</span>
 								</div>
 							</td>
@@ -189,6 +197,14 @@
 			</tbody>
 		</table>
 	</div>
+
+	<!-- The columns are numbered rather than named at this width, and a `title`
+	     is not reachable by touch, so the key is spelled out here instead. -->
+	<p class="colkey t-body mt-3">
+		{#each TARGETS as t, i (t.id)}<span class="me-3"
+				><b style="color:var(--ink-3)">{i + 1}</b> {t.label}</span
+			>{/each}
+	</p>
 
 	<p class="t-body mt-4 flex flex-wrap items-baseline gap-x-5 gap-y-1">
 		<span
@@ -217,5 +233,37 @@
 	   shove every other number sideways — which it did, sixteen times a run. */
 	.repro {
 		table-layout: fixed;
+		min-inline-size: 38rem;
+	}
+	.hd-short,
+	.colkey {
+		display: none;
+	}
+	/* On a phone the interquartile ranges come off and the density names shrink
+	   to their numbers, which takes the table from 608px to about 280 — narrow
+	   enough to read whole. The alternative was a sideways scroll inside the
+	   panel, which hides half the comparison behind a gesture and makes the one
+	   figure on the page that is a *table* the one you cannot see at a glance.
+	   The medians are what the eye compares anyway; the spreads are still there
+	   at any width worth reading them on. */
+	@media (max-width: 720px) {
+		.repro {
+			min-inline-size: 0;
+		}
+		.repro .iqr {
+			display: none;
+		}
+		.hd-long {
+			display: none;
+		}
+		.hd-short {
+			display: inline;
+		}
+		.colkey {
+			display: block;
+			font-size: 10.5px;
+			line-height: 1.7;
+			color: var(--ink-4);
+		}
 	}
 </style>

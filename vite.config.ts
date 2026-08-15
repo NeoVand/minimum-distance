@@ -5,6 +5,14 @@ import { playwright } from '@vitest/browser-playwright';
 import adapter from '@sveltejs/adapter-static';
 import { sveltekit } from '@sveltejs/kit/vite';
 
+/* A GitHub Pages project site is served from /<repo>, not from the root, and
+   SvelteKit's `paths.base` is typed to prove it: "" or a string starting with a
+   slash, nothing else. The workflow passes the prefix in as BASE_PATH; stripping
+   any leading slashes and putting exactly one back satisfies the type without a
+   cast, and an unset variable keeps `npm run dev` at the root. */
+const repo = process.env.BASE_PATH?.replace(/^\/+/, '') ?? '';
+const base: '' | `/${string}` = repo ? `/${repo}` : '';
+
 export default defineConfig({
 	// jax-js lazily imports its wasm/webgpu backends, so the worker needs code
 	// splitting. Vite's default worker format is iife, which cannot split: the
@@ -15,11 +23,7 @@ export default defineConfig({
 	plugins: [
 		tailwindcss(),
 		sveltekit({
-			// A GitHub Pages project site is served from /<repo>, not from the root.
-			// The deploy workflow passes that prefix in as BASE_PATH; an empty value
-			// keeps `npm run dev` and `npm run preview` at the root, where they are
-			// easier to reason about.
-			paths: { base: process.env.BASE_PATH ?? '' },
+			paths: { base },
 			compilerOptions: {
 				// Force runes mode for the project, except for libraries. Can be removed in svelte 6.
 				runes: ({ filename }) =>
